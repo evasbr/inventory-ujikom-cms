@@ -1,4 +1,4 @@
-import { ConfigProvider } from "antd";
+import { ConfigProvider, App as AntApp } from "antd";
 import { AuthProvider } from "./context/AuthContext";
 import AppRoutes from "./routes/AppRoutes";
 
@@ -15,9 +15,11 @@ function App() {
         },
       }}
     >
-      <AuthProvider>
-        <AppRoutes />
-      </AuthProvider>
+      <AntApp>
+        <AuthProvider>
+          <AppRoutes />
+        </AuthProvider>
+      </AntApp>
     </ConfigProvider>
   );
 }

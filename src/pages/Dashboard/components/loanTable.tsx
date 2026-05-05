@@ -1,8 +1,8 @@
-import { Table, Button, Space, Tag, Typography } from "antd";
+import { Table, Button, Space, Tag, Typography, Popconfirm } from "antd";
 import { PlusOutlined } from "@ant-design/icons";
 import { useAuth } from "../../../context/AuthContext";
 
-const LoanTable = ({ loading, data, onApprove, onReturn, onAdd }) => {
+const LoanTable = ({ loading, data, onApprove, onReject, onReturn, onAdd }) => {
   const { isAdmin } = useAuth();
   const columns = [
     { title: "Peminjam", dataIndex: "borrowerName" },
@@ -13,7 +13,13 @@ const LoanTable = ({ loading, data, onApprove, onReturn, onAdd }) => {
       render: (s) => (
         <Tag
           color={
-            s === "PENDING" ? "orange" : s === "ONGOING" ? "blue" : "green"
+            s === "PENDING"
+              ? "orange"
+              : s === "ONGOING"
+                ? "blue"
+                : s === "REJECTED"
+                  ? "red"
+                  : "green"
           }
         >
           {s}
@@ -28,14 +34,32 @@ const LoanTable = ({ loading, data, onApprove, onReturn, onAdd }) => {
             render: (_, record) => (
               <Space>
                 {record.status === "PENDING" && (
-                  <Button
-                    type="primary"
-                    ghost
-                    size="small"
-                    onClick={() => onApprove(record.id)}
-                  >
-                    Approve
-                  </Button>
+                  <>
+                    <Popconfirm
+                      title="Setujui pengajuan?"
+                      onConfirm={() => onApprove(record.id)}
+                    >
+                      <Button type="primary" ghost size="small">
+                        Approve
+                      </Button>
+                    </Popconfirm>
+
+                    <Popconfirm
+                      title="Tolak pengajuan?"
+                      onConfirm={() => onReject(record.id)}
+                    >
+                      <Button
+                        type="default"
+                        size="small"
+                        style={{
+                          color: "red",
+                          borderColor: "red",
+                        }}
+                      >
+                        Reject
+                      </Button>
+                    </Popconfirm>
+                  </>
                 )}
                 {record.status === "ONGOING" && (
                   <Button

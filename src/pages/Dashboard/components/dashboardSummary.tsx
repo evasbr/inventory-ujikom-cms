@@ -6,12 +6,12 @@ const DashboardSummary = ({ inventory, loans }) => {
   const { isAdmin } = useAuth();
   const stats = [
     {
-      title: "Tersedia",
+      title: "Available",
       count: inventory.filter((i) => i.status === "AVAILABLE").length,
       color: "#52c41a",
     },
     {
-      title: "Dipinjam",
+      title: "Borrowed",
       count: inventory.filter((i) => i.status === "BORROWED").length,
       color: "#1890ff",
     },

@@ -124,6 +124,16 @@ const InventorySystem = () => {
     }
   };
 
+  const handleReject = async (id) => {
+    try {
+      await api.patch(`/loans/${id}/reject`);
+      message.success("Peminjaman telah ditolak");
+      fetchAllData();
+    } catch (err) {
+      message.error("Gagal menyetujui peminjaman");
+    }
+  };
+
   const handleReturn = async (id) => {
     try {
       await api.patch(`/loans/${id}/return`);
@@ -161,7 +171,9 @@ const InventorySystem = () => {
         </Title>
 
         <Space>
-          <Typography.Text type="secondary">Halo, {user?.name}</Typography.Text>
+          <Typography.Text type="secondary">
+            Hello, {user?.name}
+          </Typography.Text>
           <Button type="primary" danger ghost onClick={handleLogout}>
             Logout
           </Button>
@@ -202,6 +214,7 @@ const InventorySystem = () => {
             setIsLoanModalVisible(true);
           }}
           onApprove={handleApprove}
+          onReject={handleReject}
           onReturn={handleReturn}
         />
       </Content>
