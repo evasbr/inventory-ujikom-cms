@@ -1,69 +1,69 @@
-# React + TypeScript + Vite
+# Office Inventory System - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Repositori ini berisi kode sumber _frontend_ untuk aplikasi Manajemen Inventaris Kantor. Aplikasi ini dibangun untuk memudahkan pengelolaan aset kantor, peminjaman barang, dan pelaporan status inventaris secara real-time.
 
-Currently, two official plugins are available:
+## 🚀 Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Core:** React.js (Vite)
+- **UI Framework:** Ant Design (Antd)
+- **State Management:** React Context API (untuk Auth & Global State)
+- **API Client:** Axios dengan _Request Interceptors_
+- **Styling:** CSS Modern & Ant Design Custom Theme
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🛠️ Fitur Utama
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+1.  **Sistem Autentikasi:**
+    - Login
+    - Proteksi rute (`ProtectedRoute`) untuk mencegah akses dashboard tanpa login.
+2.  **Manajemen Inventaris (Role-Based):**
+    - **Admin:** Akses penuh untuk Tambah, Edit, dan Hapus barang.
+    - **User:** Akses terbatas hanya untuk melihat stok dan melakukan request peminjaman.
+3.  **Dashboard Analytics:**
+    - Ringkasan status barang (Tersedia, Dipinjam, Rusak).
+    - Khusus Admin: Notifikasi pengajuan peminjaman yang butuh persetujuan (_Pending Approval_).
+4.  **Interaksi UI:**
+    - Formulir dinamis dengan validasi instan.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## ⚙️ Cara Menjalankan Project
+
+### 1. Instalasi
+
+Pastikan Anda sudah menginstal Node.js, lalu jalankan perintah berikut:
+
+```bash
+# Clone repository
+git clone <repository-url>
+
+# Masuk ke folder
+cd inventory-system-frontend
+
+# Install dependensi
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Konfigurasi
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Buat file `.env` di root folder dan arahkan ke alamat backend Anda:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```env
+VITE_API_URL=http://localhost:3000
 ```
+
+### 3. Pengembangan (Development)
+
+```bash
+npm run dev
+```
+
+---
+
+## 🔑 Kredensial Demo (Hardcoded)
+
+Untuk keperluan pengujian tanpa database backend, gunakan akun berikut:
+
+- **Akun Admin:** `admin@mail.com` | Password: `123`
+- **Akun User:** `user@mail.com` | Password: `123`
